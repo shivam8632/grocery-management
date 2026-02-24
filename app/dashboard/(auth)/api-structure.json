@@ -1,0 +1,490 @@
+{
+  "module": "Admin Dashboard",
+  "description": "Centralised, high-level operational view of the real estate business for managers to monitor inventory status, team performance, lead health, and follow-up compliance",
+  "accessControl": "Admin/Manager roles only",
+
+  "endpoints": {
+    "dashboardSummary": {
+      "method": "GET",
+      "url": "/api/dashboard/summary",
+      "description": "Get all dashboard KPIs and summary data",
+      "queryParams": {
+        "period": "enum (all|today|week|month|quarter|biannual|annual) - Default: month"
+      },
+      "response": {
+        "status": true,
+        "message": "Dashboard summary fetched successfully",
+        "data": {
+          "kpis": {
+            "totalListings": {
+              "value": 1245,
+              "change": 12.5,
+              "changeType": "positive"
+            },
+            "pendingListings": {
+              "value": 47,
+              "change": -5.2,
+              "changeType": "negative"
+            },
+            "totalInquiries": {
+              "value": 892,
+              "change": 8.3,
+              "changeType": "positive"
+            },
+            "totalContacts": {
+              "value": 2156,
+              "change": 15.7,
+              "changeType": "positive"
+            },
+            "adminUsers": {
+              "value": 12,
+              "change": 0,
+              "changeType": "neutral"
+            },
+            "agents": {
+              "value": 45,
+              "change": 4.5,
+              "changeType": "positive"
+            },
+            "todaysTasks": {
+              "value": 28,
+              "change": -10,
+              "changeType": "negative"
+            },
+            "totalDeals": {
+              "value": 156,
+              "change": 22.1,
+              "changeType": "positive"
+            }
+          },
+          "period": "month",
+          "lastUpdated": "2026-02-11T10:00:00.000000Z"
+        }
+      }
+    },
+
+    "leadsPieChart": {
+      "method": "GET",
+      "url": "/api/dashboard/leads-chart",
+      "description": "Get leads distribution by score (Hot/Warm/Cold)",
+      "response": {
+        "status": true,
+        "message": "Leads chart data fetched successfully",
+        "data": {
+          "leads": [
+            { "key": "hot", "label": "Hot Leads", "value": 156, "percentage": 27.4 },
+            { "key": "warm", "label": "Warm Leads", "value": 289, "percentage": 50.8 },
+            { "key": "cold", "label": "Cold Leads", "value": 124, "percentage": 21.8 }
+          ],
+          "total": 569
+        }
+      }
+    },
+
+    "followUpManagement": {
+      "method": "GET",
+      "url": "/api/dashboard/follow-ups",
+      "description": "Get follow-up summary across the entire system",
+      "response": {
+        "status": true,
+        "message": "Follow-up data fetched successfully",
+        "data": {
+          "today": {
+            "count": 12,
+            "items": [
+              {
+                "id": 1,
+                "contactName": "Ahmed Al Mansoori",
+                "type": "Call",
+                "time": "10:00 AM",
+                "inquiryId": "INQ-001",
+                "agent": {
+                  "id": 1,
+                  "name": "John Smith"
+                }
+              }
+            ]
+          },
+          "overdue": {
+            "count": 5,
+            "items": [
+              {
+                "id": 4,
+                "contactName": "Fatima Ali",
+                "type": "Call",
+                "dueDate": "2026-02-10",
+                "inquiryId": "INQ-004",
+                "agent": {
+                  "id": 2,
+                  "name": "Jane Doe"
+                },
+                "daysOverdue": 1
+              }
+            ]
+          },
+          "upcoming": {
+            "count": 18,
+            "items": [
+              {
+                "id": 6,
+                "contactName": "Layla Abbas",
+                "type": "Call",
+                "dueDate": "2026-02-12",
+                "inquiryId": "INQ-006",
+                "agent": {
+                  "id": 1,
+                  "name": "John Smith"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+
+    "usersLoggedIn": {
+      "method": "GET",
+      "url": "/api/dashboard/users-logged-in",
+      "description": "Get list of users logged in within the last 7 days",
+      "response": {
+        "status": true,
+        "message": "Logged in users fetched successfully",
+        "data": {
+          "onlineCount": 3,
+          "totalCount": 12,
+          "users": [
+            {
+              "id": 1,
+              "name": "John Smith",
+              "email": "john.smith@example.com",
+              "avatar": "https://...",
+              "lastLogin": "2026-02-11T09:30:00",
+              "device": "Web",
+              "status": "online"
+            },
+            {
+              "id": 2,
+              "name": "Jane Doe",
+              "email": "jane.doe@example.com",
+              "avatar": null,
+              "lastLogin": "2026-02-11T08:45:00",
+              "device": "Mobile",
+              "status": "online"
+            }
+          ]
+        }
+      }
+    },
+
+    "teamOverview": {
+      "method": "GET",
+      "url": "/api/dashboard/team-overview",
+      "description": "Get team overview with RAG status per agent (alphabetically sorted)",
+      "response": {
+        "status": true,
+        "message": "Team overview fetched successfully",
+        "data": {
+          "statusCounts": {
+            "green": 4,
+            "amber": 2,
+            "red": 2
+          },
+          "agents": [
+            {
+              "id": 1,
+              "name": "Ahmed Hassan",
+              "email": "ahmed.hassan@example.com",
+              "avatar": null,
+              "ragStatus": "green",
+              "kpiAchievement": 92,
+              "listings": 12,
+              "deals": 5
+            },
+            {
+              "id": 6,
+              "name": "Mike Wilson",
+              "email": "mike.wilson@example.com",
+              "avatar": null,
+              "ragStatus": "red",
+              "kpiAchievement": 45,
+              "listings": 2,
+              "deals": 0
+            }
+          ]
+        }
+      }
+    },
+
+    "leaderboard": {
+      "method": "GET",
+      "url": "/api/dashboard/leaderboard",
+      "description": "Get agent leaderboard by deals or revenue",
+      "queryParams": {
+        "metric": "enum (deals|revenue) - Default: deals",
+        "period": "enum (week|month|quarter) - Default: month"
+      },
+      "response": {
+        "status": true,
+        "message": "Leaderboard fetched successfully",
+        "data": {
+          "metric": "deals",
+          "period": "month",
+          "agents": [
+            {
+              "id": 4,
+              "name": "John Smith",
+              "avatar": null,
+              "position": 1,
+              "value": 18,
+              "change": 3,
+              "ragStatus": "green"
+            },
+            {
+              "id": 3,
+              "name": "Jane Doe",
+              "avatar": null,
+              "position": 2,
+              "value": 15,
+              "change": -1,
+              "ragStatus": "green"
+            }
+          ]
+        }
+      },
+      "ragLogic": {
+        "description": "RAG status based on leaderboard position",
+        "rules": [
+          { "positions": "1-10", "status": "green" },
+          { "positions": "11-30", "status": "amber" },
+          { "positions": "31+", "status": "red" }
+        ]
+      }
+    },
+
+    "newLeadsToday": {
+      "method": "GET",
+      "url": "/api/dashboard/new-leads-today",
+      "description": "Get count of new leads received today (for popup)",
+      "response": {
+        "status": true,
+        "message": "New leads count fetched successfully",
+        "data": {
+          "count": 7,
+          "changeFromYesterday": 15.5,
+          "showPopup": true
+        }
+      }
+    },
+
+    "recentDeals": {
+      "method": "GET",
+      "url": "/api/dashboard/recent-deals",
+      "description": "Get recently closed deals (for popup notification)",
+      "response": {
+        "status": true,
+        "message": "Recent deals fetched successfully",
+        "data": {
+          "deals": [
+            {
+              "id": "DEAL-001",
+              "property": "Villa in Palm Jumeirah",
+              "agent": {
+                "id": 1,
+                "name": "John Smith"
+              },
+              "value": 5200000,
+              "formattedValue": "AED 5,200,000",
+              "type": "Sale",
+              "client": "Ahmed Al Mansoori",
+              "closedAt": "2026-02-11T09:45:00",
+              "isNew": true
+            }
+          ]
+        }
+      }
+    },
+
+    "widgetSettings": {
+      "get": {
+        "method": "GET",
+        "url": "/api/dashboard/widget-settings",
+        "description": "Get user's dashboard widget visibility settings",
+        "response": {
+          "status": true,
+          "message": "Widget settings fetched successfully",
+          "data": {
+            "visibility": {
+              "totalListings": true,
+              "pendingListings": true,
+              "totalInquiries": true,
+              "totalContacts": true,
+              "adminUsers": true,
+              "agents": true,
+              "todaysTasks": true,
+              "totalDeals": true,
+              "leadsPieChart": true,
+              "performanceMetrics": true,
+              "followUpManagement": true,
+              "usersLoggedIn": true,
+              "teamOverview": true,
+              "leaderboard": true
+            }
+          }
+        }
+      },
+      "update": {
+        "method": "PUT",
+        "url": "/api/dashboard/widget-settings",
+        "description": "Update user's dashboard widget visibility settings",
+        "request": {
+          "visibility": {
+            "totalListings": true,
+            "pendingListings": true,
+            "totalInquiries": true,
+            "totalContacts": true,
+            "adminUsers": false,
+            "agents": true,
+            "todaysTasks": true,
+            "totalDeals": true,
+            "leadsPieChart": true,
+            "performanceMetrics": false,
+            "followUpManagement": true,
+            "usersLoggedIn": true,
+            "teamOverview": true,
+            "leaderboard": true
+          }
+        },
+        "response": {
+          "status": true,
+          "message": "Widget settings updated successfully",
+          "data": {
+            "visibility": { "...updated settings" }
+          }
+        }
+      }
+    }
+  },
+
+  "websocket": {
+    "description": "Real-time notifications for dashboard events",
+    "channel": "dashboard.{userId}",
+    "events": {
+      "new_lead": {
+        "description": "Fired when a new lead is received",
+        "payload": {
+          "type": "new_lead",
+          "count": 1,
+          "totalToday": 8
+        }
+      },
+      "deal_closed": {
+        "description": "Fired when a deal is closed",
+        "payload": {
+          "type": "deal_closed",
+          "deal": {
+            "id": "DEAL-002",
+            "property": "Apartment in Downtown Dubai",
+            "agent": { "id": 2, "name": "Jane Doe" },
+            "value": 2800000,
+            "formattedValue": "AED 2,800,000",
+            "type": "Sale",
+            "client": "Sarah Johnson"
+          }
+        }
+      }
+    }
+  },
+
+  "widgetDefinitions": {
+    "description": "All available dashboard widgets",
+    "kpiWidgets": {
+      "totalListings": { "label": "Total Listings", "href": "/dashboard/property" },
+      "pendingListings": { "label": "Pending Listings", "href": "/dashboard/property?status=pending" },
+      "totalInquiries": { "label": "Total Inquiries", "href": "/dashboard/enquiries" },
+      "totalContacts": { "label": "Total Contacts", "href": "/dashboard/contacts" },
+      "adminUsers": { "label": "Admin Users", "href": "/dashboard/users" },
+      "agents": { "label": "Agents", "href": "/dashboard/agents" },
+      "todaysTasks": { "label": "Today's Tasks", "href": "/dashboard/tasks" },
+      "totalDeals": { "label": "Total Deals", "href": "/dashboard/offers?status=closed" }
+    },
+    "chartsWidgets": {
+      "leadsPieChart": { "label": "Leads Pie Chart", "description": "Hot/Warm/Cold leads distribution" },
+      "performanceMetrics": { "label": "Performance Metrics", "description": "Bar chart with inquiries, listings, sales" }
+    },
+    "followUpWidgets": {
+      "followUpManagement": {
+        "label": "Follow-Up Management",
+        "sections": ["Today's Follow-Ups", "Overdue Follow-Ups", "Upcoming Follow-Ups"]
+      }
+    },
+    "teamWidgets": {
+      "usersLoggedIn": { "label": "Users Logged In", "description": "Last 7 days login activity" },
+      "teamOverview": { "label": "Team Overview", "description": "RAG status per agent" },
+      "leaderboard": { "label": "Leaderboard", "description": "Top performers by deals or revenue" }
+    }
+  },
+
+  "timePeriods": {
+    "description": "Available time periods for KPI filtering",
+    "options": [
+      { "value": "all", "label": "All Time" },
+      { "value": "today", "label": "Today" },
+      { "value": "week", "label": "This Week" },
+      { "value": "month", "label": "This Month", "default": true },
+      { "value": "quarter", "label": "This Quarter" },
+      { "value": "biannual", "label": "Bi-Annually" },
+      { "value": "annual", "label": "Annually" }
+    ]
+  },
+
+  "ragClassification": {
+    "teamOverview": {
+      "description": "Agent RAG status based on performance metrics",
+      "calculation": "Calculated from agent performance tracking settings"
+    },
+    "leaderboard": {
+      "description": "Position-based RAG status",
+      "rules": [
+        { "positions": "1-10", "status": "green", "description": "Top performers" },
+        { "positions": "11-30", "status": "amber", "description": "Average performers" },
+        { "positions": "31+", "status": "red", "description": "Need improvement" }
+      ]
+    }
+  },
+
+  "popups": {
+    "newLeadsToday": {
+      "trigger": "On page load or via WebSocket when new lead arrives",
+      "condition": "Count > 0",
+      "dismissBehavior": "Dismisses until next page load or new lead",
+      "actions": ["Dismiss", "View Leads"]
+    },
+    "dealClosed": {
+      "trigger": "Via WebSocket when deal is closed",
+      "audience": "Admin and Manager roles only",
+      "features": ["Confetti animation", "Deal details display"],
+      "actions": ["Dismiss", "View Deal"]
+    }
+  },
+
+  "notes": {
+    "implementation": [
+      "KPI widgets are clickable and navigate to filtered listing pages",
+      "Pie chart segments are clickable for filtered lead lists",
+      "Widget visibility is stored per user in localStorage and optionally synced to backend",
+      "Time period filter at top affects all KPI widgets",
+      "Default time period is 'This Month'",
+      "Real-time updates via WebSocket for new leads and closed deals"
+    ],
+    "permissions": [
+      "Admin and Manager roles see full dashboard",
+      "Agents may see limited dashboard (configurable)",
+      "Widget visibility settings are per-user"
+    ],
+    "performance": [
+      "Consider caching KPI data with short TTL",
+      "Use lazy loading for heavy widgets",
+      "Debounce real-time updates to prevent excessive re-renders"
+    ]
+  }
+}

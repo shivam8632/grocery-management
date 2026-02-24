@@ -1,0 +1,259 @@
+{
+  "name": "filters-api",
+  "schema": [
+  {
+    "module": "Property",
+    "systemDefinedFilters": [
+      {
+        "id": "touchedRecords",
+        "key": "touchedRecords",
+        "label": "Touched Records"
+      },
+      {
+        "id": "untouchedRecords",
+        "key": "untouchedRecords",
+        "label": "Untouched Records"
+      },
+      {
+        "id": "recordAction",
+        "key": "recordAction",
+        "label": "Record Action"
+      },
+      {
+        "id": "relatedRecordsAction",
+        "key": "relatedRecordsAction",
+        "label": "Related Records Action"
+      },
+      {
+        "id": "locked",
+        "key": "locked",
+        "label": "Locked"
+      },
+      {
+        "id": "latestEmailStatus",
+        "key": "latestEmailStatus",
+        "label": "Latest Email Status"
+      },
+      {
+        "id": "activities",
+        "key": "activities",
+        "label": "Activities"
+      },
+      {
+        "id": "cadences",
+        "key": "cadences",
+        "label": "Cadences"
+      }
+    ],
+    "fields": [
+      {
+        "key": "listing",
+        "label": "Listing",
+        "type": "select",
+        "options": [
+          {
+            "value": "all",
+            "label": "All Listings"
+          },
+          {
+            "value": "myActiveListings",
+            "label": "My Active Listings"
+          }
+        ]
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "type": "select",
+        "optionsSource": "propertyStatus"
+      },
+      {
+        "key": "listingType",
+        "label": "Listing Type",
+        "type": "select",
+        "options": [
+          {
+            "value": "all",
+            "label": "All Types"
+          },
+          {
+            "value": "Rent",
+            "label": "Rent"
+          },
+          {
+            "value": "Sale",
+            "label": "Sale"
+          }
+        ]
+      },
+      {
+        "key": "date_range",
+        "label": "Date Range",
+        "type": "dateRange",
+        "queryKeys": [
+          "startDate",
+          "endDate"
+        ]
+      }
+    ]
+  },
+  {
+    "module": "Enquiry",
+    "systemDefinedFilters": [
+      {
+        "id": "touchedRecords",
+        "key": "touchedRecords",
+        "label": "Touched Records"
+      },
+      {
+        "id": "untouchedRecords",
+        "key": "untouchedRecords",
+        "label": "Untouched Records"
+      },
+      {
+        "id": "recordAction",
+        "key": "recordAction",
+        "label": "Record Action"
+      },
+      {
+        "id": "relatedRecordsAction",
+        "key": "relatedRecordsAction",
+        "label": "Related Records Action"
+      },
+      {
+        "id": "locked",
+        "key": "locked",
+        "label": "Locked"
+      },
+      {
+        "id": "latestEmailStatus",
+        "key": "latestEmailStatus",
+        "label": "Latest Email Status"
+      },
+      {
+        "id": "activities",
+        "key": "activities",
+        "label": "Activities"
+      },
+      {
+        "id": "cadences",
+        "key": "cadences",
+        "label": "Cadences"
+      }
+    ],
+    "fields": [
+      {
+        "key": "draft",
+        "label": "Status",
+        "type": "select",
+        "optionsSource": "enquiryStatus"
+      },
+      {
+        "key": "enquiryType",
+        "label": "Enquiry Type",
+        "type": "select",
+        "optionsSource": "enquiryType"
+      },
+      {
+        "key": "leadSource",
+        "label": "Lead Source",
+        "type": "select",
+        "optionsSource": "leadSource"
+      },
+      {
+        "key": "leadScore",
+        "label": "Lead Score",
+        "type": "select",
+        "options": [
+          {
+            "value": "all",
+            "label": "All Scores"
+          },
+          {
+            "value": "hot",
+            "label": "Hot"
+          },
+          {
+            "value": "warm",
+            "label": "Warm"
+          },
+          {
+            "value": "cold",
+            "label": "Cold"
+          }
+        ]
+      },
+      {
+        "key": "bedrooms",
+        "label": "Bedrooms",
+        "type": "select",
+        "options": [
+          {
+            "value": "all",
+            "label": "All Bedrooms"
+          },
+          {
+            "value": "1",
+            "label": "1 Bedroom"
+          },
+          {
+            "value": "2",
+            "label": "2 Bedrooms"
+          },
+          {
+            "value": "3",
+            "label": "3 Bedrooms"
+          },
+          {
+            "value": "4",
+            "label": "4 Bedrooms"
+          },
+          {
+            "value": "5",
+            "label": "5 Bedrooms"
+          },
+          {
+            "value": "6",
+            "label": "6 Bedrooms"
+          },
+          {
+            "value": "7",
+            "label": "7 Bedrooms"
+          },
+          {
+            "value": "8",
+            "label": "8 Bedrooms"
+          }
+        ]
+      },
+      {
+        "key": "technicalSource",
+        "label": "Technical Source",
+        "type": "select",
+        "optionsSource": "technicalSource"
+      },
+      {
+        "key": "date_range",
+        "label": "Date Range",
+        "type": "dateRange",
+        "queryKeys": [
+          "startDate",
+          "endDate"
+        ]
+      },
+      {
+        "key": "priceMin",
+        "label": "Price Min",
+        "type": "number",
+        "placeholder": "Min"
+      },
+      {
+        "key": "priceMax",
+        "label": "Price Max",
+        "type": "number",
+        "placeholder": "Max"
+      }
+    ]
+  }
+  ]
+}

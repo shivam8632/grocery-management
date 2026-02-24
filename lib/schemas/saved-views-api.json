@@ -1,0 +1,60 @@
+{
+  "$schema": "Saved views/filters API: GET getEnquiriesFilters, POST addEnquiriesFilter, DELETE deleteEnquiryFilter. Used globally for Enquiry and Property (module param).",
+  "description": "Views are scoped by module. Each page (Enquiry, Property) fetches with ?module= and shows only views for that module.",
+  "getRequest": {
+    "method": "GET",
+    "path": "/getEnquiriesFilters",
+    "query": { "module": "Enquiry | Property" }
+  },
+  "getResponse": {
+    "data": [
+      {
+        "id": 9,
+        "name": "test view",
+        "module": null,
+        "filters": {
+          "draft": null,
+          "enquiryType": null,
+          "bedrooms": null,
+          "leadSource": "Bayut",
+          "technicalSource": null,
+          "leadScore": null,
+          "priceMin": null,
+          "priceMax": null,
+          "startDate": null,
+          "endDate": null,
+          "search": null
+        },
+        "fields": null,
+        "created_at": "2026-02-10T07:40:35.000000Z",
+        "updated_at": "2026-02-10T07:40:35.000000Z"
+      }
+    ]
+  },
+  "postRequest": {
+    "method": "POST",
+    "path": "/addEnquiriesFilter",
+    "body": {
+      "name": "Hot Leads Filter",
+      "module": "Enquiry",
+      "filters": {
+        "touchedRecords": true,
+        "locked": false
+      },
+      "fields": {
+        "leadScore": "hot",
+        "enquiryType": "Rent",
+        "priceMin": 1000,
+        "priceMax": 5000
+      }
+    }
+  },
+  "deleteRequest": {
+    "method": "DELETE",
+    "path": "/deleteEnquiryFilter/:id"
+  },
+  "notes": {
+    "filters": "System-defined filter keys (touchedRecords, locked, etc.).",
+    "fields": "Filter-by field keys (leadScore, enquiryType, priceMin, priceMax, draft, bedrooms, etc. for Enquiry; listing, status, listingType, startDate, endDate, search for Property)."
+  }
+}
